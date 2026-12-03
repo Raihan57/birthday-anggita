@@ -127,3 +127,27 @@ footer{position:relative;z-index:1;padding:25px 15px 35px;text-align:center;colo
 @keyframes paperRise{0%{transform:translateY(0) scale(.92);opacity:1}100%{transform:translateY(-48px) scale(1.03);opacity:1}}
 @keyframes frontFade{to{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.envelope-wrap.opening .envelope,.envelope-wrap.opening .envelope-flap,.envelope-wrap.opening .envelope-seal,.envelope-wrap.opening .envelope-paper,.envelope-wrap.opening .envelope-front{animation:none}.letter-paper{transition:none}}
+
+
+/* Transisi amplop yang lebih natural dan berurutan */
+.envelope-wrap{perspective:900px;min-height:205px;align-items:end;padding:48px 0 18px}
+.envelope{width:190px;height:126px;transform-style:preserve-3d;filter:drop-shadow(0 12px 14px #d8759828)}
+.envelope-back{z-index:1;background:#f3a8c2;border-radius:7px}
+.envelope-paper{z-index:2;top:8px;left:13px;right:13px;height:102px;border:1px solid #f5d5e0;box-shadow:0 3px 12px #c96c8c12;transform:translateY(0);opacity:0;border-radius:5px}
+.envelope-flap{z-index:5;inset:0;background:#e98bb0;clip-path:polygon(0 0,100% 0,50% 55%);transform-origin:50% 0;backface-visibility:hidden}
+.envelope-front{z-index:4;background:#f5b4cb;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.envelope-seal{z-index:6;top:46px;box-shadow:0 3px 8px #b84d7628}
+.envelope-wrap.opening .envelope{animation:envSettle .55s ease-out both}
+.envelope-wrap.opening .envelope-flap{animation:envFlap .72s .18s cubic-bezier(.22,.75,.25,1) forwards}
+.envelope-wrap.opening .envelope-seal{animation:envSeal .28s ease-in forwards}
+.envelope-wrap.opening .envelope-paper{animation:envLetterOut 1.05s .62s cubic-bezier(.2,.75,.25,1) forwards}
+.envelope-wrap.opening .envelope-front{animation:envFront .35s .72s ease forwards}
+@keyframes envSettle{0%{transform:translateY(8px) scale(.94)}60%{transform:translateY(-3px) scale(1.025)}100%{transform:translateY(0) scale(1)}}
+@keyframes envFlap{0%{transform:rotateX(0deg)}100%{transform:rotateX(180deg);z-index:2}}
+@keyframes envSeal{to{opacity:0;transform:translateY(-10px) scale(.45)}}
+@keyframes envLetterOut{0%{opacity:0;transform:translateY(5px) scale(.96)}18%{opacity:1}100%{opacity:1;transform:translateY(-92px) scale(1.02)}}
+@keyframes envFront{to{opacity:.82}}
+.letter-paper{position:relative;z-index:2;opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease}
+.letter-paper.letter-revealed{opacity:1;transform:translateY(0)}
+@media(max-width:600px){.envelope-wrap{min-height:195px;padding-top:42px}.envelope{width:176px;height:118px}}
+@media(prefers-reduced-motion:reduce){.envelope-wrap.opening .envelope,.envelope-wrap.opening .envelope-flap,.envelope-wrap.opening .envelope-seal,.envelope-wrap.opening .envelope-paper,.envelope-wrap.opening .envelope-front{animation:none}.envelope-paper{opacity:1;transform:translateY(-35px)}}
