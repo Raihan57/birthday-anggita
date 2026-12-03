@@ -85,14 +85,14 @@ function openLetter() {
     envelopeWrap.classList.add("opening");
     window.setTimeout(() => {
       if (letterPaper) letterPaper.classList.add("letter-revealed");
-    }, 850);
+    }, 1450);
   } else if (letterPaper) {
     letterPaper.classList.add("letter-revealed");
   }
 
   if (!typingStarted) {
     typingStarted = true;
-    typingTimer = window.setTimeout(typeMessage, 1250);
+    typingTimer = window.setTimeout(typeMessage, 2050);
   }
 }
 
